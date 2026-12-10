@@ -1,0 +1,10 @@
+{
+  "name": "dep-gate-example-app",
+  "version": "1.0.0",
+  "license": "MIT",
+  "dependencies": {
+    "minimist": "1.2.5",
+    "axios": "0.21.1",
+    "internal-toolkit": "2.1.0"
+  }
+}

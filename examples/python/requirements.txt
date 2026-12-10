@@ -1,0 +1,11 @@
+# Example requirements file for dep-gate — intentionally old, vulnerable pins.
+# Everything here is public package metadata (no secrets).
+django==2.2.24
+jinja2==2.11.2 ; python_version >= "3.6"
+pyyaml==5.3.1
+requests==2.19.1 \
+    --hash=sha256:63b52e3c86649d05f1838b4261d1fa6b6e44dc6a8420cbb437c891b7ea8ad707
+# extras + an unpinned range (dep-gate counts this as UNRESOLVED, not skipped silently):
+celery[redis]>=4.4,<5.0
+# editable installs are not version-pinned and cannot be scanned statically:
+-e git+https://github.com/example-org/example-service.git#egg=example_service

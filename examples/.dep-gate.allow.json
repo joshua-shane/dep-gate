@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "GHSA-xvch-5gv4-984",
+      "package": "minimist",
+      "ecosystem": "npm",
+      "reason": "CLI args come from a trusted wrapper only (demo entry — intentionally EXPIRED to show the expiry rule)",
+      "expires": "2024-01-01",
+      "added": "2023-06-01"
+    }
+  ]
+}

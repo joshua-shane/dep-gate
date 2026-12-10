@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.cache/
+.env
+*.log
+dep-gate-report.json
+dep-gate-report.sarif
+dep-gate-report.md

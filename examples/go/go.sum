@@ -1,0 +1,6 @@
+github.com/miekg/dns v1.1.25 h1:2DQOCeTK2UKmmSD6vTCwZcHXuzkdUHqBdNm7kFtB7EY=
+github.com/miekg/dns v1.1.25/go.mod h1:0QMCZE6s0CASwKyQm88i7kuKoyQj1dUicxkK0YcSjV4=
+golang.org/x/net v0.0.0-20200226121028-0de0cce0169b h1:toMV0FkPnmnRlp6mZ9BikR+5xB5df3MnrTNR6x3SAbI=
+golang.org/x/net v0.0.0-20200226121028-0de0cce0169b/go.mod h1:10RBFMdv++Tn9aCwbQmSQZE9Jamp4WtsCVJMJEUV/H4=
+golang.org/x/text v0.3.3 h1:cokOdA+Jmi5PJGXLlLllQSgYigAEfHXJAERHVMaCc2k=
+golang.org/x/text v0.3.3/go.mod h1:5Zoc/QRtKVWzQhOtBMvqHzDpF6irO9z98xDceosuGiQ=

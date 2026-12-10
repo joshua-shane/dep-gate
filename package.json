@@ -1,0 +1,53 @@
+{
+  "name": "dep-gate",
+  "version": "0.1.0",
+  "description": "Dependency vulnerability gate for CI. Parses npm/yarn/pnpm/poetry/pip/maven/gradle/go/cargo/composer/gem lockfiles, queries OSV.dev advisories, classifies license risk, and fails builds on CVSS thresholds. SARIF/JSON/markdown output, disk cache, offline mode, expiring allowlist.",
+  "type": "module",
+  "bin": {
+    "dep-gate": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"tests/*.test.js\"",
+    "prepack": "npm run build",
+    "demo": "node dist/cli.js scan examples"
+  },
+  "keywords": [
+    "security",
+    "dependency",
+    "supply-chain",
+    "vulnerability",
+    "sarif",
+    "osv",
+    "cve",
+    "ghsa",
+    "ci",
+    "devsecops",
+    "lockfile",
+    "license"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/joshua-shane/dep-gate"
+  },
+  "bugs": {
+    "url": "https://github.com/joshua-shane/dep-gate/issues"
+  },
+  "homepage": "https://github.com/joshua-shane/dep-gate#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "@types/node": "^24.0.0"
+  }
+}
