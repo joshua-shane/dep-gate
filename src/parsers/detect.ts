@@ -22,27 +22,45 @@ const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "coverage", ".cache",
 const MAX_DEPTH = 12;
 const REQUIRE_RE = /^requirements[\w.-]*\.txt$/;
 
-/** Convert a coarse ignore glob ('a/**', '*.md') to a matcher over repo-relative posix paths. */
+/**
+ * Convert a coarse ignore glob ('a/**', '*.md') to a matcher over repo-relative
+ * posix paths.
+ *
+ * A leading double-star must match zero directories as well as many. The previous
+ * build emitted the slash that the double-star already consumed, so a pattern like
+ * `**` + `package-lock.json` compiled to a regex demanding two separators and
+ * matched nothing at any depth — making `--ignore` and the ignore list written by
+ * `dep-gate init` silent no-ops. Separators are therefore tracked explicitly: a
+ * branch that ends in one suppresses the next.
+ */
 export function globToMatcher(pattern: string): (relPosix: string) => boolean {
   const p = pattern.replace(/\\/g, "/").replace(/^\.\//, "");
   const parts = p.split("/").filter((s) => s !== "");
+  if (parts.length === 1 && parts[0] === "**") return () => true;
+
   let body = "";
+  let needSep = false;
   for (let i = 0; i < parts.length; i++) {
     const part = parts[i];
     if (part === "**") {
       if (i === parts.length - 1) {
         // trailing /** matches the directory itself and everything under it
         body += "(?:/.*)?";
-      } else {
-        body += "(?:[^/]+/)*";
+        needSep = false;
+        continue;
       }
+      if (needSep) body += "/";
+      // This group carries its own trailing separator.
+      body += "(?:[^/]+/)*";
+      needSep = false;
       continue;
     }
-    const seg = part
+    if (needSep) body += "/";
+    body += part
       .split("*")
       .map((s) => s.replace(/[.+^${}()|[\]\\]/g, "\\$&"))
       .join("[^/]*");
-    body += (body === "" || body.endsWith("/") ? "" : "/") + seg;
+    needSep = true;
   }
   const re = new RegExp("^" + body + "$");
   return (rel: string) => re.test(rel);

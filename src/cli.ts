@@ -240,6 +240,11 @@ async function resolveCandidates(args: Args): Promise<{ rootDir: string; candida
   if (args.rest.length > 0) {
     const first = path.resolve(args.rest[0]);
     const rootDir = fs.statSync(first).isDirectory() ? first : path.dirname(first);
+    // Read the config for the directory being scanned, exactly as the no-path
+    // branch does. Previously this branch used only `--ignore`, so a
+    // .dep-gate.json ignore list applied to `dep-gate scan` but silently stopped
+    // applying the moment a path was named.
+    const { config } = resolveConfig(args, rootDir);
     const candidates: LockfileCandidate[] = [];
     for (const p of args.rest) {
       const abs = path.resolve(p);
@@ -247,7 +252,7 @@ async function resolveCandidates(args: Args): Promise<{ rootDir: string; candida
         const rel = path.relative(rootDir, abs).split(path.sep).join("/");
         candidates.push({ absPath: abs, relPath: rel, kind: kindOf(abs) });
       } else if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
-        candidates.push(...(await detectLockfiles(abs, args.ignore.length ? args.ignore : ["node_modules/**", "dist/**", "coverage/**", ".cache/**"])));
+        candidates.push(...(await detectLockfiles(abs, config.ignore)));
       } else {
         throw new UsageError(`no such file or directory: ${p}`);
       }
