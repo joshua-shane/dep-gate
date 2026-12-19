@@ -1,3 +1,5 @@
+<img src="assets/header.svg" width="100%" alt="dep-gate by Joshua Shane — Cybersecurity x Fintech"/>
+
 # dep-gate
 
 **Dependency vulnerability gate for CI.** dep-gate parses your lockfiles,
